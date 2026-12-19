@@ -6,7 +6,7 @@ Built as part of the AppVersal frontend assignment.
 
 ## Live Demo
 
-- **Live URL:** _Add your deployed Vercel link here_
+- **Live URL:** https://survey-campaign-builder-ten.vercel.app/
 - **Repo:** https://github.com/nitinks08/survey-campaign-builder
 
 ## Tech Stack
