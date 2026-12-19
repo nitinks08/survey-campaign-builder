@@ -1,6 +1,6 @@
 # Survey Campaign Builder
 
-A React + TypeScript app for building and customizing survey campaigns with a live mobile preview. Changes made in the **Content** or **Styling** tab update the mobile preview right away — no save button or refresh needed.
+A React + TypeScript app for building and customizing survey campaigns with a live mobile preview. Changes made in the **Content** or **Styling** tab update the mobile preview right away without needing a save button or page refresh.
 
 Built as part of the AppVersal frontend assignment.
 

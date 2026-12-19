@@ -15,7 +15,7 @@ import type {
   ThankYouContent,
 } from '../types/survey';
 
-const STORAGE_KEY = 'appversal_survey_builder_v1';
+const STORAGE_KEY = 'survey_builder_state_v1';
 const MAX_HISTORY = 30;
 
 interface HistoryState {
@@ -90,7 +90,6 @@ function applyCampaignMutation(
       } else {
         nextQuestions = current.slice(0, clamped).map((q) => ({
           ...q,
-          // Clamp any conditional logic jump targets that would now exceed range
           logic: q.logic.map((rule) =>
             rule.action === 'go_to_question' &&
             rule.targetQuestionIndex !== undefined &&
@@ -359,12 +358,11 @@ export const SurveyProvider: React.FC<{ children: React.ReactNode }> = ({
     return () => window.clearTimeout(t);
   }, [toastMessage]);
 
-  // Persist campaign changes safely to localStorage
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(campaign));
     } catch {
-      // Handle quota limits (e.g., very large GIF/Lottie upload) gracefully
+      // strip uploaded media if storage quota is full
       try {
         const sanitized: SurveyCampaign = {
           ...campaign,
@@ -388,7 +386,6 @@ export const SurveyProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   }, [campaign]);
 
-  // Keep selectedQuestionIndex and previewScreen within bounds when numberOfPages changes
   useEffect(() => {
     const maxIdx = Math.max(0, campaign.content.numberOfPages - 1);
     if (selectedQuestionIndex > maxIdx) {

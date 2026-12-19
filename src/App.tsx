@@ -15,13 +15,11 @@ const BuilderWorkspace: React.FC = () => {
       <TopHeader mobileView={mobileView} setMobileView={setMobileView} />
 
       <main className="flex flex-1 min-h-0 overflow-hidden">
-        {/* Left Configuration Studio */}
         <section
           className={`flex flex-col w-full lg:w-[48%] xl:w-[45%] 2xl:w-[42%] max-w-full border-r border-slate-200/90 bg-slate-50/70 ${
             mobileView === 'preview' ? 'hidden lg:flex' : 'flex'
           }`}
         >
-          {/* Primary Tabs: Content | Styling */}
           <div className="shrink-0 border-b border-slate-200/80 bg-white px-4 lg:px-5 pt-3">
             <div className="flex gap-6">
               <button
@@ -58,7 +56,6 @@ const BuilderWorkspace: React.FC = () => {
             </div>
           </div>
 
-          {/* Scrollable Form Controls */}
           <div className="flex-1 overflow-y-auto px-4 lg:px-5 py-4 studio-scroll">
             <div className="mx-auto max-w-[620px]">
               {activeTab === 'content' ? <ContentPanel /> : <StylingPanel />}
@@ -66,7 +63,6 @@ const BuilderWorkspace: React.FC = () => {
           </div>
         </section>
 
-        {/* Right Live Mobile Preview Stage */}
         <section
           className={`flex-1 min-w-0 preview-grid-bg ${
             mobileView === 'editor' ? 'hidden lg:flex' : 'flex'
@@ -76,7 +72,6 @@ const BuilderWorkspace: React.FC = () => {
         </section>
       </main>
 
-      {/* Subtle Toast Feedback */}
       {toastMessage && (
         <div className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 animate-fade-in">
           <div className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-4 py-2 text-[12.5px] font-medium text-white shadow-xl ring-1 ring-white/10">
