@@ -6,7 +6,7 @@ Built as part of the AppVersal frontend assignment.
 
 ## Live Demo
 
-- **Live URL:** _Add your deployed Vercel / Netlify link here_
+- **Live URL:** _Add your deployed Vercel link here_
 - **Repo:** https://github.com/nitinks08/survey-campaign-builder
 
 ## Tech Stack
@@ -97,6 +97,6 @@ npm run preview
 
 ## Deployment
 
-Includes `vercel.json` for SPA routing. On Vercel or Netlify:
+Includes `vercel.json` for SPA routing. On Vercel:
 - **Build command:** `npm run build`
 - **Output directory:** `dist`
